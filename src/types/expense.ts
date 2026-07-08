@@ -11,5 +11,7 @@ export interface Expense {
 
 export type ExpenseInsert = Omit<
   Expense,
-  "id" | "created_at" | "updated_at"
+  "id" | "user_id" | "created_at" | "updated_at"
 >;
+
+export type ExpenseUpdate = Partial<ExpenseInsert>;

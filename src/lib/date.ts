@@ -1,0 +1,20 @@
+export function getCurrentMonthKey() {
+  return getMonthKey(new Date());
+}
+
+export function getMonthKey(date: Date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+
+  return `${year}-${month}`;
+}
+
+export function formatMonthKey(monthKey: string) {
+  const [year, month] = monthKey.split("-");
+  const date = new Date(Number(year), Number(month) - 1, 1);
+
+  return date.toLocaleString("en-MY", {
+    month: "long",
+    year: "numeric",
+  });
+}

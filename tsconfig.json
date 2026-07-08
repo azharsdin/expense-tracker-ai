@@ -12,7 +12,8 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "jsx": "react-jsx",
-    "incremental": true,"ignoreDeprecations": "6.0",
+    "incremental": true,
+    "ignoreDeprecations": "5.0",
 
     "plugins": [
       {
@@ -21,7 +22,7 @@
     ],
 
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["./src/*"]
     }
   },
 

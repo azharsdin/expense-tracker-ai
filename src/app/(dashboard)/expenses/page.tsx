@@ -1,7 +1,10 @@
 import { getExpenses } from "@/lib/expenses";
+import ExpenseForm from "@/components/ExpenseForm";
+import ExpenseList from "@/components/ExpenseList";
 
 export default async function ExpensesPage() {
   const expenses = await getExpenses();
+  const defaultDate = new Date().toISOString().slice(0, 10);
 
   return (
     <>
@@ -11,9 +14,9 @@ export default async function ExpensesPage() {
         {expenses.length} expense(s) found.
       </p>
 
-      <pre className="mt-6 overflow-auto rounded-lg bg-gray-100 p-4 text-sm">
-        {JSON.stringify(expenses, null, 2)}
-      </pre>
+      <ExpenseForm defaultDate={defaultDate} />
+
+      <ExpenseList expenses={expenses} />
     </>
   );
 }
