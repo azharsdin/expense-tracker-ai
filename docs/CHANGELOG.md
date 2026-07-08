@@ -43,3 +43,17 @@ Budget creation, editing, and deletion.
 Monthly budget summary.
 
 Dashboard budget cards.
+
+---
+
+## Sprint 5
+
+Reports page.
+
+Spending metric cards.
+
+Category spending chart.
+
+Six-month spending trend chart.
+
+Budget variance report.

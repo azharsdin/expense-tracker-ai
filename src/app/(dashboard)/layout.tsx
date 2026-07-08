@@ -44,8 +44,8 @@ export default function DashboardLayout({
           </Link>
 
           <Link
-            href="#"
-            className="font-medium text-gray-400"
+            href="/reports"
+            className="font-medium text-gray-600 hover:text-blue-600"
           >
             Reports
           </Link>

@@ -2,6 +2,16 @@ export function getCurrentMonthKey() {
   return getMonthKey(new Date());
 }
 
+export function getRecentMonthKeys(count: number) {
+  const now = new Date();
+
+  return Array.from({ length: count }, (_, index) => {
+    const date = new Date(now.getFullYear(), now.getMonth() - index, 1);
+
+    return getMonthKey(date);
+  }).reverse();
+}
+
 export function getMonthKey(date: Date) {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");

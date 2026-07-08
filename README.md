@@ -32,7 +32,7 @@ It is an AI-powered personal finance assistant capable of:
 
 ## Current Status
 
-Sprint 4 complete
+Sprint 5 complete
 
 Current milestone:
 
@@ -45,10 +45,12 @@ Current milestone:
 - Dashboard summary cards complete
 - Budgets complete
 - Monthly summary complete
+- Reports complete
+- Charts complete
 
 Next milestone:
 
-Reports
+Telegram Bot
 
 ---
 

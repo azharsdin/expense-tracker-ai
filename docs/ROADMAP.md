@@ -34,9 +34,9 @@
 
 ## Sprint 5
 
-Reports
+✔ Reports
 
-Charts
+✔ Charts
 
 ---
 
