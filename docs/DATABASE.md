@@ -142,13 +142,21 @@ id
 
 user_id
 
-chat_id
+chat_id (bigint, unique)
+
+telegram_user_id (bigint, unique)
 
 telegram_username
 
+first_name
+
+last_name
+
 created_at
 
-updated_at
+linked_at
+
+last_seen_at
 
 ---
 
@@ -166,13 +174,7 @@ UPDATE
 
 DELETE
 
----
-
-Indexes
-
-user_id
-
-chat_id
+Rows are written by the Telegram webhook with the service-role client.
 
 ---
 
@@ -182,31 +184,94 @@ Recommended SQL
 create table telegram_links (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
-  chat_id text not null unique,
+  chat_id bigint not null unique,
+  telegram_user_id bigint unique,
   telegram_username text,
+  first_name text,
+  last_name text,
   created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
+  linked_at timestamptz not null default now(),
+  last_seen_at timestamptz
 );
 
 alter table telegram_links enable row level security;
 
-create policy "Users can read own telegram links"
+create policy "Users can view own telegram link"
 on telegram_links for select
 using (auth.uid() = user_id);
 
-create policy "Users can insert own telegram links"
+create policy "Users can insert own telegram link"
 on telegram_links for insert
 with check (auth.uid() = user_id);
 
-create policy "Users can update own telegram links"
+create policy "Users can update own telegram link"
 on telegram_links for update
 using (auth.uid() = user_id)
 with check (auth.uid() = user_id);
 
-create policy "Users can delete own telegram links"
+create policy "Users can delete own telegram link"
 on telegram_links for delete
 using (auth.uid() = user_id);
+```
 
-create index telegram_links_user_id_idx on telegram_links(user_id);
-create index telegram_links_chat_id_idx on telegram_links(chat_id);
+---
+
+Table
+
+telegram_link_codes
+
+One-time codes for linking a Telegram chat from Settings. Codes expire after
+15 minutes and are deleted when claimed by the webhook.
+
+Columns
+
+code (primary key)
+
+user_id
+
+expires_at
+
+created_at
+
+---
+
+Row Level Security
+
+Enabled
+
+Policies
+
+SELECT
+
+INSERT
+
+DELETE
+
+---
+
+Recommended SQL
+
+```sql
+create table telegram_link_codes (
+  code text primary key,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  expires_at timestamptz not null,
+  created_at timestamptz not null default now()
+);
+
+alter table telegram_link_codes enable row level security;
+
+create policy "Users can read own telegram link codes"
+on telegram_link_codes for select
+using ((select auth.uid()) = user_id);
+
+create policy "Users can insert own telegram link codes"
+on telegram_link_codes for insert
+with check ((select auth.uid()) = user_id);
+
+create policy "Users can delete own telegram link codes"
+on telegram_link_codes for delete
+using ((select auth.uid()) = user_id);
+
+create index telegram_link_codes_user_id_idx on telegram_link_codes(user_id);
 ```

@@ -69,3 +69,11 @@ Telegram expense parser.
 Telegram chat-to-user linking table.
 
 Server-side Telegram expense capture.
+
+Webhook rejects all requests when `TELEGRAM_WEBHOOK_SECRET` is not set.
+
+Telegram expenses are dated by message time in Malaysia time (Asia/Kuala_Lumpur).
+
+Settings page with self-service Telegram linking via one-time codes.
+
+Disconnect linked Telegram chats from Settings.

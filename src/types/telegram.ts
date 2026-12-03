@@ -1,5 +1,6 @@
 export type TelegramChat = {
   id: number;
+  type?: "private" | "group" | "supergroup" | "channel";
 };
 
 export type TelegramUser = {
@@ -31,8 +32,17 @@ export type TelegramWebhookResponse = {
 export type TelegramLink = {
   id: string;
   user_id: string;
-  chat_id: string;
+  chat_id: number;
+  telegram_user_id: number | null;
   telegram_username: string | null;
+  first_name: string | null;
+  last_name: string | null;
   created_at: string;
-  updated_at: string;
+  linked_at: string;
+  last_seen_at: string | null;
+};
+
+export type TelegramLinkCode = {
+  code: string;
+  expires_at: string;
 };

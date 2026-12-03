@@ -28,3 +28,22 @@ export function formatMonthKey(monthKey: string) {
     year: "numeric",
   });
 }
+
+export const APP_TIME_ZONE = "Asia/Kuala_Lumpur";
+
+export function getDateKeyInTimeZone(
+  date: Date,
+  timeZone: string = APP_TIME_ZONE,
+) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(date);
+
+  const lookup = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((part) => part.type === type)?.value ?? "";
+
+  return `${lookup("year")}-${lookup("month")}-${lookup("day")}`;
+}

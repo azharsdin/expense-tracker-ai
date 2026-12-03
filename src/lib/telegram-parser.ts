@@ -14,10 +14,6 @@ type ParseResult =
 
 const commandPattern = /^\/expense(?:@\w+)?\s*/i;
 
-function getTodayDate() {
-  return new Date().toISOString().slice(0, 10);
-}
-
 function parseAmount(value: string) {
   const normalized = value.replace(/^rm/i, "").replace(",", "");
   const amount = Number(normalized);
@@ -25,7 +21,13 @@ function parseAmount(value: string) {
   return Number.isFinite(amount) ? amount : null;
 }
 
-export function parseTelegramExpenseMessage(text: string): ParseResult {
+/**
+ * @param expenseDate Date key (YYYY-MM-DD) to record the expense against.
+ */
+export function parseTelegramExpenseMessage(
+  text: string,
+  expenseDate: string,
+): ParseResult {
   const cleanedText = text.replace(commandPattern, "").trim();
 
   if (!cleanedText) {
@@ -71,7 +73,7 @@ export function parseTelegramExpenseMessage(text: string): ParseResult {
       amount,
       category,
       description: description || null,
-      expense_date: getTodayDate(),
+      expense_date: expenseDate,
     },
   };
 }
