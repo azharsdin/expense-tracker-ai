@@ -129,3 +129,53 @@ using (auth.uid() = user_id);
 create index budgets_user_id_idx on budgets(user_id);
 create index budgets_budget_month_idx on budgets(budget_month);
 ```
+
+---
+
+Table
+
+telegram_accounts
+
+Columns
+
+user_id (primary key)
+
+telegram_chat_id (unique)
+
+telegram_username
+
+link_code (unique)
+
+link_code_expires_at
+
+linked_at
+
+created_at
+
+updated_at
+
+---
+
+Row Level Security
+
+Enabled
+
+Policies
+
+SELECT
+
+INSERT
+
+UPDATE
+
+DELETE
+
+The Telegram webhook has no user session, so it uses the service-role key
+(`SUPABASE_SERVICE_ROLE_KEY`) and always scopes queries to the `user_id`
+linked to the verified chat.
+
+---
+
+Migration
+
+`supabase/migrations/20261203000000_telegram_accounts.sql`

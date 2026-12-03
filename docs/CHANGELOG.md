@@ -57,3 +57,17 @@ Category spending chart.
 Six-month spending trend chart.
 
 Budget variance report.
+
+---
+
+## Sprint 6
+
+Telegram bot webhook (`/api/telegram/webhook`).
+
+Telegram account linking with one-time codes on the Settings page.
+
+Expense capture from chat messages, e.g. `12.50 food lunch`.
+
+`/today` and `/month` spending summaries.
+
+telegram_accounts table migration.

@@ -59,3 +59,6 @@ Sprint 4
 
 Sprint 5
 ✔ Complete
+
+Sprint 6
+✔ Complete

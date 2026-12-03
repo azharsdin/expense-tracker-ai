@@ -28,3 +28,19 @@ export function formatMonthKey(monthKey: string) {
     year: "numeric",
   });
 }
+
+const DEFAULT_TIMEZONE = "Asia/Kuala_Lumpur";
+
+export function getAppTimeZone() {
+  return process.env.APP_TIMEZONE || DEFAULT_TIMEZONE;
+}
+
+/** Returns today's date as YYYY-MM-DD in the given IANA time zone. */
+export function getDateKeyInTimeZone(date: Date, timeZone: string) {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(date);
+}
