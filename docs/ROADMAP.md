@@ -42,7 +42,7 @@
 
 ## Sprint 6
 
-Telegram Bot
+✔ Telegram Bot
 
 ---
 

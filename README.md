@@ -32,7 +32,7 @@ It is an AI-powered personal finance assistant capable of:
 
 ## Current Status
 
-Sprint 5 complete
+Sprint 6 complete
 
 Current milestone:
 
@@ -47,10 +47,12 @@ Current milestone:
 - Monthly summary complete
 - Reports complete
 - Charts complete
+- Telegram webhook complete
+- Telegram expense capture complete
 
 Next milestone:
 
-Telegram Bot
+OCR Receipt Upload
 
 ---
 

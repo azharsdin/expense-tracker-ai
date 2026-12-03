@@ -57,3 +57,15 @@ Category spending chart.
 Six-month spending trend chart.
 
 Budget variance report.
+
+---
+
+## Sprint 6
+
+Telegram webhook route.
+
+Telegram expense parser.
+
+Telegram chat-to-user linking table.
+
+Server-side Telegram expense capture.
